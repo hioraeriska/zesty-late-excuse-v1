@@ -10,6 +10,8 @@ EXCUSE = (
 
 
 def emit() -> None:
+    if not 1 <= len(EXCUSE) <= 160:
+        raise ValueError("excuse must fit the 1-160 character gate")
     folder = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(folder, exist_ok=True)
     target = os.path.join(folder, "entry.txt")
